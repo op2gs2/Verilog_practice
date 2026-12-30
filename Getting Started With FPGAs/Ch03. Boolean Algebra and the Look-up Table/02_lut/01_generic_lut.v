@@ -1,8 +1,6 @@
-// Educational model of a single-output K-input look-up table (LUT).
-// The LUT is a truth table: K input bits select one of 2**K stored bits.
-// INIT[0] is selected when addr is zero; INIT is a compile-time parameter.
-// Keep K small and positive. Real FPGA LUT sizes are device-specific.
-// This behavioral model is not a vendor primitive or a writable memory.
+// K입력 단일 출력 LUT의 동작 모델이다.
+// 주소 K비트로 진리표의 2^K개 비트 중 하나를 선택한다. 주소 0은 INIT[0]을 선택한다.
+// INIT는 인스턴스 생성 시 정해지는 매개변수다. K는 작은 양수로 지정한다. 실제 LUT 크기는 FPGA에 따라 다르다.
 module ch03_generic_lut #(
     parameter K = 3,
     parameter [(2**K)-1:0] INIT = 8'hEA
@@ -13,11 +11,10 @@ module ch03_generic_lut #(
     assign y = INIT[addr];
 endmodule
 
-// Example: Y = (A AND B) OR C.
-// Address = {a,b,c}, where a is the most significant address bit.
-// Address: 000 001 010 011 100 101 110 111
-// Output:    0   1   0   1   0   1   1   1
-// INIT is written in descending bit order: 11101010 = 8'hEA.
+// Y = (A AND B) OR C를 구현한다. 주소 {a,b,c}의 최상위 비트는 a이다.
+// 주소 000 001 010 011 100 101 110 111
+// 출력   0   1   0   1   0   1   1   1
+// 상수는 7번부터 0번까지 역순으로 적으므로 INIT = 8'hEA이다.
 module ch03_lut_truth_table (
     input wire a, b, c,
     output wire y_lut, y_expression

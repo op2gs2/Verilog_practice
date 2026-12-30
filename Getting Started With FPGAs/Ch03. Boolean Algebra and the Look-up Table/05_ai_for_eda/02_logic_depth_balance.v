@@ -1,8 +1,5 @@
-// Another AI/EDA rewrite candidate: balance an associative reduction.
-// A chain of seven conceptual AND stages can be expressed as a tree of
-// three stages. Both perform the same eight-input reduction.
-// These structures may map identically after synthesis; actual LUT count,
-// delay and power require measurement. No AI model is embedded in the RTL.
+// 결합 법칙을 이용해 8입력 AND를 직렬 구조와 균형 트리로 표현한다. 2입력 게이트 기준 최대 깊이는 각각 7단과 3단이다.
+// 합성 후 같은 구조로 매핑될 수 있으므로 실제 LUT 수, 지연, 전력은 따로 측정한다. AI 모델은 포함하지 않는다.
 module ch03_logic_depth_balance (
     input wire [7:0] data,
     output wire y_chain, y_tree

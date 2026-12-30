@@ -1,25 +1,19 @@
-// Quine-McCluskey tabulation method (worked example, not a runtime engine).
-// Step 1: Group minterms by the number of ones in their binary encoding.
-//   Group 0: 000
-//   Group 1: 001, 010
-//   Group 2: 011, 101
-//   Group 3: 111
-// Step 2: Combine terms differing in exactly one fixed bit.
-//   000 + 001 -> 00-    000 + 010 -> 0-0
-//   001 + 011 -> 0-1    001 + 101 -> -01
-//   010 + 011 -> 01-    011 + 111 -> -11
-//   101 + 111 -> 1-1
-// Step 3: Combine terms with identical dash positions and one differing bit.
-//   00- + 01- -> 0--    0-0 + 0-1 -> 0--
-//   0-1 + 1-1 -> --1    -01 + -11 -> --1
-// A dash means the variable is absent from that product term, NOT Verilog X.
-// Step 4: Prime implicant chart (unique coverage makes both essential).
-//                m0 m1 m2 m3 m5 m7
-//   0-- (~A)      X  X  X  X  .  .
-//   --1 ( C)      .  X  .  X  X  X
-// Step 5: Select a minimum cover. More complicated charts may need Petrick's
-// method or another exact covering algorithm. Q-M minimizes two-level logic
-// under a selected cost metric, not necessarily physical PPA or LUT count.
+// 콰인–맥클러스키 방법으로 특정 진리표를 간소화한 예제다. 범용 최소화 알고리즘의 실행 과정은 주석으로 설명한다.
+// 1. 최소항을 1의 개수에 따라 분류한다.
+// 0개 000 / 1개 001, 010 / 2개 011, 101 / 3개 111
+// 2. 한 비트만 다른 두 항을 결합한다.
+// 000 + 001 → 00-    000 + 010 → 0-0
+// 001 + 011 → 0-1    001 + 101 → -01
+// 010 + 011 → 01-    011 + 111 → -11
+// 101 + 111 → 1-1
+// 3. 대시 위치가 같고 고정 비트 하나만 다른 항을 다시 결합한다.
+// 00- + 01- → 0--    0-0 + 0-1 → 0--
+// 0-1 + 1-1 → --1    -01 + -11 → --1
+// 대시는 해당 변수가 곱항에서 제거되었음을 뜻한다. 시뮬레이션의 X와 구분한다.
+// 4. 주항별로 포함하는 최소항을 확인한다.
+// 0-- (~A)는 0, 1, 2, 3을 포함하고 --1 (C)는 1, 3, 5, 7을 포함한다.
+// 5. 두 주항이 모두 필수이므로 최소식은 ~A OR C이다. 복잡한 경우 페트릭 방법으로 최소 덮개를 찾을 수 있다.
+// 2단 논리식의 최소화가 물리 회로의 전력, 지연, 면적까지 최소화하지는 않는다.
 module ch03_quine_mccluskey (
     input wire a, b, c,
     output reg y_truth_table,
@@ -29,7 +23,7 @@ module ch03_quine_mccluskey (
         case ({a,b,c})
             3'd0, 3'd1, 3'd2, 3'd3, 3'd5, 3'd7: y_truth_table = 1'b1;
             3'd4, 3'd6: y_truth_table = 1'b0;
-            default: y_truth_table = 1'bx; // Unknown simulation input.
+            default: y_truth_table = 1'bx; // 입력에 미정 값이 있는 경우
         endcase
     end
     assign y_minimized = ~a | c;

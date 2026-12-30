@@ -1,11 +1,6 @@
-// Exact versus approximate logic synthesis (non-security teaching example).
-// Original function: f = A & ~B. Approximation: g = A.
-// These are NOT equivalent. Only input 11 creates a mismatch.
-// If the assumed probability of input 11 is 0.001, expected disagreement
-// is 0.1%. Under a uniform distribution the disagreement is 25% instead.
-// This is agreement with f, not machine-learning classification accuracy.
-// Never treat a rare security-critical event as a don't-care merely because
-// it is rare. A genuine don't-care must be justified by the specification.
+// 정확한 함수 f = A AND ~B와 근사 함수 g = A는 입력 11에서만 다르다.
+// 11의 발생 확률이 0.1%이면 불일치율도 0.1%이고 균등분포에서는 25%이다. 이는 모델의 분류 정확도와 구분한다.
+// 드문 입력도 명세상 중요할 수 있다. 출력이 무관한 조건은 명세를 근거로 정한다.
 module ch03_approximate_logic (
     input wire a, b,
     output wire exact_y, approx_y, mismatch

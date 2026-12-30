@@ -1,29 +1,47 @@
-# Chapter 3 — Boolean Algebra and the Look-up Table
+# 3장 · 불 대수와 룩업 테이블
 
-Learning examples for *Getting Started with FPGAs*, with extensions from the related study discussion. All HDL uses Verilog-2001, not SystemVerilog. All comments and documentation are in English. The package is a study archive, not a production IP or automated build project.
+*Getting Started with FPGAs*의 3장과 확장 학습 내용을 Verilog-2001로 정리했다. 같은 논리 기능을 여러 방식으로 구현하고 모든 이진 입력에서 결과가 일치하는지 확인한다.
 
-## Contents and reading order
+## 예제 읽는 순서
 
-| Directory | Examples | Main concepts |
-| --- | --- | --- |
-| 01_boolean_logic | Basic gates; Boolean identities | Multi-input gates, complex logic cells, absorption, complement, De Morgan, factoring |
-| 02_lut | Generic LUT; MUX tree; decomposition; FPGA vs. ASIC | Truth-table indexing, INIT bits, programmable logic, structural gates, technology mapping |
-| 03_logic_minimization | K-map; Quine–McCluskey; approximate logic | Minterms, prime implicants, exact vs. approximate optimization |
-| 04_neural_network_hardware | MAC and ReLU; threshold neuron | Signed arithmetic, deterministic inference, conversion of a small neuron to Boolean logic |
-| 05_ai_for_eda | Resource sharing; balanced logic tree | Example RTL rewrite candidates, design-space exploration, equivalence and PPA trade-offs |
-| 06_application_layer_security | Stream pattern matcher; HTTP policy checker | Ordered plaintext stream inspection and metadata-based request validation |
-| 07_verification | Optional combinational testbench | Exhaustive binary checks for small combinational examples |
+| 폴더 | 주요 내용 |
+| --- | --- |
+| [01_boolean_logic](01_boolean_logic/) | 기본 게이트와 복합 게이트, 흡수 법칙과 드모르간 법칙 |
+| [02_lut](02_lut/) | LUT 주소와 설정값, 멀티플렉서 트리, 논리 분할, FPGA와 ASIC |
+| [03_logic_minimization](03_logic_minimization/) | 카르노 맵과 콰인–맥클러스키 방법, 정확한 최소화와 근사화 |
+| [04_neural_network_hardware](04_neural_network_hardware/) | 부호 있는 곱셈 누산기, ReLU, 이진 뉴런의 논리식 변환 |
+| [05_ai_for_eda](05_ai_for_eda/) | 설계 자동화에서 검토할 수 있는 가산기 공유와 논리 깊이 균형화 |
+| [06_application_layer_security](06_application_layer_security/) | 바이트 스트림에서 문자열 검출, HTTP 메타데이터 정책 검사 |
+| [07_verification](07_verification/) | 조합논리의 동등성을 자동으로 검사하는 테스트벤치 |
 
-## Key distinctions
+## LUT와 논리 최소화
 
-- A K-input, single-output LUT represents a Boolean function of K inputs using 2^K truth-table bits. Physical FPGA LUT resources and mathematical truth tables are related but not identical concepts.
-- Standard-cell ASICs and FPGA LUT fabric can implement the same function. Their physical area, power and timing depend on mapping, device/process and workload. None of these files claims measured PPA.
-- Quine–McCluskey is an exact tabulation and cover-selection method, not a statistical learning algorithm. The file contains a worked example and its RTL result, not a general minimization program.
-- AI on hardware implements a model on a device. AI for EDA uses an external model to propose or select hardware optimizations. The EDA examples illustrate possible rewrites, not an AI training or inference system. A candidate must be checked for functional equivalence and assessed with a target synthesis flow.
-- The security examples illustrate defensive building blocks. A complete WAF or inline IPS requires authorized TLS termination where relevant, transport reassembly, protocol parsing and normalization, buffering, flow handling, safe forwarding and availability testing. These examples do not provide such a system.
+단일 출력 K입력 LUT에는 진리표를 저장할 비트가 2의 K제곱 개 필요하다. 예를 들어 `(a & b) | c`에서 주소를 `{a,b,c}`로 정하면 주소 0부터 7까지의 출력은 0, 1, 0, 1, 0, 1, 1, 1이다. Verilog 상수는 최상위 비트부터 쓰므로 설정값은 `8'b11101010`, 즉 `8'hEA`이다.
 
-## Dependencies and verification
+카르노 맵과 콰인–맥클러스키 예제는 같은 최소항 집합에서 `~a | c`를 얻는다. b에 대한 의존성이 사라져도 원래 함수와 최소식 모두 3입력 LUT 하나에 들어갈 수 있다. 실제 자원 절감은 합성 결과로 판단한다.
 
-`02_lut/03_lut_decomposition.v` and `02_lut/04_fpga_vs_asic.v` require `02_lut/01_generic_lut.v`. The optional testbench uses the design modules named in its source. No execution scripts are included.
+## 테스트벤치 읽기
 
-Binary truth-table constants and selected mathematical equivalences were independently checked in Python during preparation. No HDL compiler or simulator was available in the preparation environment, so HDL compilation, testbench execution, synthesis and physical resource usage remain unverified. All examples are written for educational review.
+[01_combinational_equivalence_tb.v](07_verification/01_combinational_equivalence_tb.v)는 10개 인스턴스를 연결한다. initial 블록에서 입력을 바꾸면 각 조합회로가 동시에 반응한다. 매번 #1로 시뮬레이션 시간 1ns를 기다린 후 출력을 비교한다. 클록은 필요하지 않다.
+
+| 반복문 | 입력 구성 | 반복 횟수 | 비교 대상 |
+| --- | --- | ---: | --- |
+| 첫 번째 | inputs[4:0] | 32 | 불 대수, LUT, 게이트, 최소식, 뉴런 |
+| 두 번째 | {sel,a4,b4,c4} | 8,192 | 덧셈 후 선택한 값과 선택 후 더한 값 |
+| 세 번째 | reduction_data[7:0] | 256 | 직렬 AND와 균형 트리 AND |
+
+첫 번째 반복에서 3입력 회로는 상위 3비트만 사용하므로 각 입력 조합을 네 번씩 검사한다. 두 번째 반복에서 i가 16진수 1537이면 sel은 1, a4는 5, b4는 3, c4는 7이다. 두 구현 모두 5와 3을 더해 8을 출력한다.
+
+불일치가 발생하면 해당 입력을 표시하고 즉시 종료한다. 첫 번째 실패 메시지는 여러 모듈을 포괄한다. 세 반복문이 모두 끝나면 총 8,480회 반복하고 시뮬레이션 시간 8.48μs에 다음 문구를 출력하도록 작성했다.
+
+```text
+통과: 모든 이진 입력 등가성 검사 완료
+```
+
+### 검증 범위와 의존성
+
+- 02_lut의 03_lut_decomposition.v와 04_fpga_vs_asic.v는 같은 폴더의 01_generic_lut.v가 필요하다. 테스트벤치는 참조하는 설계 모듈과 함께 사용한다.
+- `!==`는 X와 Z도 비교한다. 양쪽이 모두 같은 X이면 불일치로 처리하지 않는다. 두 구현에 공통으로 있는 오류는 독립적인 명세와 비교해야 찾을 수 있다.
+- 이 테스트벤치는 순차 MAC, 스트림 검출기와 HTTP 정책 검사기를 검증하지 않는다. HTTP 예제는 외부 파서가 확정한 값만 사용한다.
+- 신경망 예제는 추론 연산을 구현한다. 설계 자동화 예제는 외부 AI가 제안할 수 있는 RTL 변경을 보여준다. AI 학습기는 포함하지 않았다.
+- 한국어판은 UTF-8로 저장했다. 원본과 코드 구조를 대조했으며 HDL 컴파일, 시뮬레이션, 합성 및 물리적 성능 측정은 수행하지 않았다.

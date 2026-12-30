@@ -1,8 +1,6 @@
 `timescale 1ns/1ps
-// Optional learning testbench, not synthesizable hardware.
-// Compile together with the design modules referenced below.
-// Exhaustive binary checking of small input spaces is a useful introduction
-// to equivalence checking, but not a substitute for general formal proofs.
+// 학습용 조합논리 테스트벤치다. 참조하는 설계 모듈과 함께 시뮬레이션한다.
+// 작은 입력 공간의 모든 이진 조합을 검사한다. 순차회로의 상태 전이나 일반적인 정형 검증까지 다루지는 않는다.
 module ch03_combinational_equivalence_tb;
     reg [4:0] inputs;
     reg [3:0] a4, b4, c4;
@@ -36,23 +34,23 @@ module ch03_combinational_equivalence_tb;
         a4 = 0; b4 = 0; c4 = 0; sel = 0; reduction_data = 0;
         for (i = 0; i < 32; i = i + 1) begin
             inputs = i[4:0];
-            #1; // Wait for combinational simulation updates.
+            #1; // 조합논리 출력이 갱신되도록 시뮬레이션 시간 1ns를 기다린다.
             if ((identities_before !== identities_after) ||
                 (lut_y !== expr_y) || (mux_y !== expr_y) ||
                 (decomposed_y !== reference_y) || (fpga_y !== asic_y) ||
                 (sop_y !== kmap_y) || (table_y !== qm_y) ||
                 (qm_y !== kmap_y) || (neuron_y !== neuron_logic) ||
                 (neuron_y !== neuron_lut)) begin
-                $display("FAIL: Boolean/LUT equivalence at %b", inputs);
+                $display("실패: 불 대수 및 LUT 등가성 검사, 입력 = %b", inputs);
                 $finish;
             end
         end
-        // Exhaust all 4-bit operands and both selector values.
+        // 4비트 피연산자 세 개와 선택 신호 한 비트의 조합을 모두 검사한다.
         for (i = 0; i < 8192; i = i + 1) begin
             {sel,a4,b4,c4} = i[12:0];
             #1;
             if (original_sum !== shared_sum) begin
-                $display("FAIL: resource sharing at %h", i);
+                $display("실패: 자원 공유 검사, 입력 = %h", i);
                 $finish;
             end
         end
@@ -60,11 +58,11 @@ module ch03_combinational_equivalence_tb;
             reduction_data = i[7:0];
             #1;
             if (chain_y !== tree_y) begin
-                $display("FAIL: reduction balance at %h", i);
+                $display("실패: AND 트리 균형화 검사, 입력 = %h", i);
                 $finish;
             end
         end
-        $display("PASS: all binary equivalence checks");
+        $display("통과: 모든 이진 입력 등가성 검사 완료");
         $finish;
     end
 endmodule

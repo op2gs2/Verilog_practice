@@ -1,19 +1,16 @@
-// Karnaugh map (K-map) example, with columns in Gray-code order.
-// F(A,B,C) = SUM m(0,1,2,3,5,7)
-//           BC
-//           00  01  11  10
-//     A=0    1   1   1   1   -> group of four: ~A
-//     A=1    0   1   1   0   -> middle two columns across both rows: C
-// F = ~A | C. B is redundant in the binary truth table.
+// 카르노 맵의 BC 열은 그레이 코드 순서로 배열한다. F = Σm(0,1,2,3,5,7)
+// BC     00  01  11  10
+// A=0     1   1   1   1
+// A=1     0   1   1   0
+// 첫 행 네 칸은 ~A, 가운데 두 열 네 칸은 C이다. 따라서 B를 제거할 수 있다.
 module ch03_karnaugh_map (
     input wire a, b, c,
     output wire y_sop, y_minimized
 );
-    // Canonical sum of products (SOP), one product per asserted minterm.
+    // 출력이 1인 최소항을 모두 OR로 연결한 표준 곱의 합이다.
     assign y_sop = (~a & ~b & ~c) | (~a & ~b & c)
                  | (~a & b & ~c)  | (~a & b & c)
                  | (a & ~b & c)   | (a & b & c);
     assign y_minimized = ~a | c;
-    // Both functions fit in a single 3-input LUT. The smaller expression
-    // removes one input dependence but does not necessarily save a LUT.
+    // 두 식 모두 3입력 LUT 하나에 들어간다. 입력 의존성이 줄어도 물리 LUT 수는 같을 수 있다.
 endmodule

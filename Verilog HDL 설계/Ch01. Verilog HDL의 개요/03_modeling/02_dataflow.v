@@ -1,12 +1,5 @@
-// ============================================================================
-// MODELING STYLE 2: DATAFLOW MODELING
-//
-// assign creates a continuous assignment to a net (typically a wire).
-// The Boolean expression is re-evaluated as relevant inputs change.
-// It describes the same multiplexer as the gate-level example,
-// but uses an expression instead of explicit gate instances.
-// This style is concise for small and medium combinational functions.
-// ============================================================================
+// 데이터 흐름 모델링
+// 연속 할당은 우변 신호가 바뀔 때마다 식을 다시 평가한다. 게이트 연결을 직접 나열하지 않고 출력의 논리식을 기술한다.
 
 `timescale 1ns/1ps
 
@@ -16,6 +9,6 @@ module dataflow_model (
     input wire c,
     output wire y
 );
-    // Same gate function written as one continuous assignment.
+    // 앞의 멀티플렉서를 하나의 연속 할당으로 표현한다.
     assign y = (a & b) | (~a & c);
 endmodule

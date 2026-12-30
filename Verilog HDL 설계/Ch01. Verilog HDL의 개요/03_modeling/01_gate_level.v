@@ -1,15 +1,5 @@
-// ============================================================================
-// MODELING STYLE 1: GATE-LEVEL MODELING
-//
-// Built-in primitives include not, and, or, xor, nand, nor, and buf.
-// Primitive connections explicitly describe the Boolean gate network.
-// For basic gate instances, the output port comes before input ports.
-//
-// This circuit implements a 2-to-1 multiplexer:
-//   y = (a & b) | (~a & c)
-// Select a=1 chooses b; select a=0 chooses c.
-// Compare this implementation with the next two modeling styles.
-// ============================================================================
+// 게이트 수준의 2대1 멀티플렉서
+// 기본 게이트는 출력 단자를 먼저 쓴다. 선택 신호 a가 1이면 b, 0이면 c가 출력에 연결된다.
 
 `timescale 1ns/1ps
 
@@ -19,17 +9,17 @@ module gate_level_model (
     input wire c,
     output wire y
 );
-    // Internal wires connect the primitive gate outputs.
+    // 내부 배선으로 게이트를 연결한다.
     wire not_a;
     wire term_b;
     wire term_c;
 
-    // Invert the select signal.
+    // 선택 신호를 반전한다.
     not u_not(not_a, a);
-    // Propagate b only when a is asserted.
+    // a가 1이면 b가 통과한다.
     and u_and0(term_b, a, b);
-    // Propagate c only when a is deasserted.
+    // a가 0이면 c가 통과한다.
     and u_and1(term_c, not_a, c);
-    // Merge the selected data path.
+    // 두 경로를 OR로 합친다.
     or  u_or(y, term_b, term_c);
 endmodule

@@ -1,30 +1,20 @@
-// ============================================================================
-// EXAMPLE 10 - Unintentional latch inference
-// File: testbench.v (illustrative stimulus and observations)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. A variable in a combinational always block should be assigned on every path.
-//   2. If en is 0 and q is not assigned, the old q value must be preserved.
-//   3. That hold behavior can infer a level-sensitive latch.
-//   4. A default assignment makes the alternate block fully combinational.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 10. 불완전한 대입과 래치 추론 — 테스트벤치
+// 조합 블록의 일부 경로에서 출력값이 정해지지 않으면 이전 값을 기억할 래치가 생길 수 있다. 블록 첫머리에 기본값을 주면 이를 예방할 수 있다.
+// 예상 결과 — 활성 상태에서 두 출력에 1을 전달한 뒤 비활성화한다. 래치는 1을 유지하고 기본값을 준 조합 출력은 0이 된다.
+
 `timescale 1ns/1ps
 module testbench;
     reg en, data_in;
     wire latch_q, comb_q;
-    // Instantiate the deliberately latch-inferring implementation.
+    // 의도적으로 래치를 만드는 모듈이다.
     accidental_latch dut_bad (.en(en), .data_in(data_in), .q(latch_q));
-    // Instantiate the corrected combinational implementation.
+    // 기본값을 둔 조합 회로다.
     safe_comb dut_good (.en(en), .data_in(data_in), .q(comb_q));
     initial begin
-        // First load a 1 into both outputs.
+        // 먼저 두 출력에 1을 전달한다.
         en=1; data_in=1; #1;
         $display("en=1 in=1 | latch=%b comb=%b", latch_q, comb_q);
-        // Disable input forwarding; the latch retains 1 while combinational q becomes 0.
+        // 비활성화한 뒤 이전 값이 남는지 비교한다.
         en=0; data_in=0; #1;
         $display("en=0 in=0 | latch=%b comb=%b", latch_q, comb_q);
         $finish;

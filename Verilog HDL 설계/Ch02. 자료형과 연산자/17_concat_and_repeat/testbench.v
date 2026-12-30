@@ -1,17 +1,7 @@
-// ============================================================================
-// EXAMPLE 17 - Concatenation and replication operators
-// File: testbench.v (illustrative stimulus and observations)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. {a,b} forms a vector with a as the high bits and b as the low bits.
-//   2. {2{a}} repeats the bit sequence a two times.
-//   3. {WIDTH{1'b0}} builds WIDTH zero bits using a constant repetition count.
-//   4. Concatenation is useful for packet fields, masks, and data assembly.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 17. 결합과 반복 — 테스트벤치
+// {a,b}는 왼쪽에 a, 오른쪽에 b를 놓는다. {N{a}}는 a를 상수 N번 반복한다.
+// 예상 결과 — a=0101, b=0011이면 결합은 01010011, a를 두 번 반복하면 01010101, 0을 여덟 번 반복하면 00000000이다.
+
 `timescale 1ns/1ps
 module testbench;
     reg [3:0] a,b;
@@ -21,13 +11,13 @@ module testbench;
         .repeated(repeated),.zeros(zeros)
     );
     initial begin
-        // Use a=0101 and b=0011 to make the concatenation visible.
+        // 순서를 구별하도록 다른 패턴을 넣는다.
         a=4'b0101; b=4'b0011; #1;
-        // Observe the original order and the repeated pattern.
+        // 결합 순서를 확인한다.
         $display("{a,b}   = %b",concatenated);
-        // Observe the original order and the repeated pattern.
+        // 반복한 패턴을 확인한다.
         $display("{2{a}}  = %b",repeated);
-        // Observe the original order and the repeated pattern.
+        // 0 벡터의 폭을 확인한다.
         $display("zeros   = %b",zeros);
         $finish;
     end

@@ -1,18 +1,8 @@
-`timescale 1ns/1ps
+// 18. 연산 자원 공유
+// 두 AND를 병렬로 두면 결과 둘을 동시에 얻는다. 입력 쌍을 먼저 선택하면 한 AND로 선택한 결과만 얻는다.
+// sel=0이면 첫 번째 결과, sel=1이면 두 번째 결과와 비교한다. 두 결과가 동시에 필요하다면 이 구조로 바로 대체할 수 없다. 선택 회로의 비용과 지연도 고려한다.
 
-// ============================================================================
-// 18 - HARDWARE REUSE VS. INSTANTIATION / RESOURCE SHARING
-// ============================================================================
-// 'module' is reusable source design, but each instance is an elaborated
-// circuit component, not a software function invocation in time.
-//
-// duplicated_and: two independent output functions are available at once.
-// shared_and: two MUXes choose a pair of inputs for ONE named AND operator.
-//
-// A single output of 'shared_and' cannot provide both results simultaneously.
-// Retaining results of different time slots requires registers and control.
-// Note that synthesis optimization may change the final physical gate count.
-// ============================================================================
+`timescale 1ns/1ps
 
 module duplicated_and (
     input wire a,b,c,d,

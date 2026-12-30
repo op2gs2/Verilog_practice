@@ -1,38 +1,28 @@
-// ============================================================================
-// EXAMPLE 03 - Additional Verilog net types
-// File: testbench.v (illustrative stimulus and observations)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. wand combines the values of its drivers using wired-AND resolution.
-//   2. wor combines driver values using wired-OR resolution.
-//   3. tri0 and tri1 provide default pull-down and pull-up values.
-//   4. supply0 and supply1 represent strong constant logic supplies.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 03. 특수 넷의 구동값 결정 — 테스트벤치
+// wand와 wor는 여러 구동값을 각각 AND와 OR로 결합한다. tri0와 tri1은 다른 구동이 없을 때 기본 풀다운과 풀업을 제공한다.
+// 예상 결과 — 1과 0을 함께 구동하면 wand=0, wor=1이다. 별도 구동이 없으면 tri0=0, tri1=1이다. supply0=0, supply1=1이다.
+
 `timescale 1ns/1ps
 module testbench;
     wire and_result, or_result, weak0_result, weak1_result, gnd_result, vdd_result;
-    // All outputs expose the resolved internal net values.
+    // 각 넷의 최종값을 출력으로 확인한다.
     special_net_example dut (
         .and_result(and_result), .or_result(or_result),
         .weak0_result(weak0_result), .weak1_result(weak1_result),
         .gnd_result(gnd_result), .vdd_result(vdd_result)
     );
     initial begin
-        // Allow continuous assignments to settle before observing them.
+        // 연속 할당이 반영될 때까지 기다린다.
         #1;
-        // Each display corresponds to one type of net resolution.
+        // AND 결합 결과를 확인한다.
         $display("wand 1&0 = %b", and_result);
-        // Each display corresponds to one type of net resolution.
+        // OR 결합 결과를 확인한다.
         $display("wor  1|0 = %b", or_result);
-        // Each display corresponds to one type of net resolution.
+        // 기본 풀다운을 확인한다.
         $display("tri0 no driver = %b", weak0_result);
-        // Each display corresponds to one type of net resolution.
+        // 기본 풀업을 확인한다.
         $display("tri1 no driver = %b", weak1_result);
-        // Each display corresponds to one type of net resolution.
+        // 두 전원 넷을 비교한다.
         $display("supply0=%b, supply1=%b", gnd_result, vdd_result);
         $finish;
     end

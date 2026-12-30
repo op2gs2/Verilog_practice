@@ -1,12 +1,5 @@
-// ============================================================================
-// TESTBENCH 2: HALF-ADDER AND FULL-ADDER TRUTH TABLES
-//
-// The half adder has four possible binary input pairs.
-// The full adder has eight possible binary input triples.
-// A loop enumerates all eight triples; half-adder outputs ignore cin.
-// Expected outputs are computed separately from the DUT instances.
-// This illustrates exhaustive testing when the input space is small.
-// ============================================================================
+// 반가산기와 전가산기 검증
+// 입력 올림의 유무에 따라 합과 올림이 어떻게 달라지는지 확인한다. 불일치 횟수가 0이면 통과한다.
 
 `timescale 1ns/1ps
 
@@ -24,20 +17,20 @@ module tb_adders;
         .a(a), .b(b), .cin(cin), .sum(fa_sum), .cout(fa_cout)
     );
 
-    // Enumerate every possible 3-bit binary input tuple.
+    // 이진 입력 세 개의 모든 조합을 검사한다.
     initial begin
         errors = 0;
         for (i = 0; i < 8; i = i + 1) begin
-            // The integer loop index is truncated to three bits.
+            // 정수 인덱스에서 하위 3비트만 사용한다.
             {a, b, cin} = i;
             #1;
 
-            // Half adder does not use the carry-in bit.
+            // 반가산기 계산에는 cin이 들어가지 않는다.
             expected_ha_sum   = a ^ b;
             expected_ha_carry = a & b;
 
             expected_fa_sum  = a ^ b ^ cin;
-            // Carry is 1 if at least two inputs are 1.
+            // 입력 세 개 중 둘 이상이 1이면 전가산기의 올림이 1이다.
             expected_fa_cout = (a & b) | (a & cin) | (b & cin);
 
             if ((ha_sum !== expected_ha_sum) ||

@@ -1,31 +1,21 @@
-// ============================================================================
-// EXAMPLE 05 - Unpacked arrays: memory[word][bit]
-// File: testbench.v (illustrative stimulus and observations)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. reg [7:0] memory [0:3] declares four words of eight bits each.
-//   2. memory[2] chooses word number 2 (the third word).
-//   3. memory[2][3] chooses bit number 3 inside that word.
-//   4. Bit indices follow [7:0], so bit 3 is the fourth bit from the right.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 05. 메모리 배열의 인덱스 — 테스트벤치
+// memory[2][3]에서 첫 인덱스는 워드 주소, 다음 인덱스는 그 워드 안의 비트 위치다. 각 워드는 8비트다.
+// 예상 결과 — memory[2]는 8'b00001111이며 memory[2][3]은 1'b1이다.
+
 `timescale 1ns/1ps
 module testbench;
     reg  [1:0] addr;
     wire [7:0] word;
     wire selected_bit3;
     integer i;
-    // The testbench chooses an array word using addr.
+    // 확인할 워드의 주소를 지정한다.
     memory_example dut (
         .addr(addr), .word(word), .selected_bit3(selected_bit3)
     );
     initial begin
         for (i=0; i<4; i=i+1) begin
             addr=i; #1;
-            // Show the full word and one bit from that same word.
+            // 워드 전체와 그 안의 한 비트를 비교한다.
             $display("memory[%0d]=%b, memory[%0d][3]=%b",
                      i, word, i, selected_bit3);
         end

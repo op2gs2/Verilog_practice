@@ -1,24 +1,13 @@
-// ============================================================================
-// EXAMPLE 19 - Truncation and explicit overflow detection
-// File: design.v (RTL description)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. Copying 16 bits into eight bits discards the upper eight bits.
-//   2. Selecting [7:0] documents intentional use of the low byte.
-//   3. Reduction OR over [15:8] detects whether any discarded bit was 1.
-//   4. Explicit slicing does not prove the discarded bits were safe to ignore.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 19. 명시적 절단과 정보 손실 검사 — 설계
+// 16비트 길이에서 [7:0]만 취한다. 상위 [15:8]을 축약 OR하면 버리는 비트 중 1이 있는지 알 수 있다.
+
 module length_guard (
     input  wire [15:0] packet_length,
     output wire [7:0] length_low,
     output wire overflow
 );
-    // Only the lower eight bits are forwarded.
+    // 하위 8비트만 전달한다.
     assign length_low = packet_length[7:0];
-    // Any high-order one-bit means the value does not fit in 8 bits.
+    // 상위에 1이 있으면 원래 크기를 보존할 수 없다.
     assign overflow = |packet_length[15:8];
 endmodule

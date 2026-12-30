@@ -1,19 +1,8 @@
-`timescale 1ns/1ps
+// 03. 모듈 인스턴스와 함수
+// 모듈은 포트를 갖는 계층을 구성하고 함수는 계산식을 재사용한다. 일반 Verilog 함수는 시간 지연 없이 한 값을 반환한다.
+// 인스턴스 수나 호출 횟수만으로 합성 후 셀 수를 확정할 수 없다. 합성기가 논리를 공유하거나 최적화할 수 있다.
 
-// ============================================================================
-// 03 - MODULE INSTANCES VS. FUNCTION CALLS
-// ============================================================================
-// A module defines a hardware component with explicit ports. Two instances
-// represent two separately elaborated component instances.
-//
-// A Verilog function packages a calculation expression. Synthesizable
-// combinational functions do not instantiate separate modules or imply an
-// instruction-like runtime call. Synthesis expands/optimizes their logic.
-//
-// Neither two module instances nor two function calls guarantee exactly two
-// physical AND standard cells after logic optimization. Synthesis may share,
-// simplify, replicate, or remap hardware while preserving intended behavior.
-// ============================================================================
+`timescale 1ns/1ps
 
 module reusable_and (
     input  wire a, b,
@@ -27,11 +16,11 @@ module module_vs_function (
     output wire inst_y1, inst_y2,
     output reg func_y1, func_y2
 );
-    // Two named module instances, independent as elaborated objects.
+    // 서로 다른 이름으로 두 인스턴스를 구성한다.
     reusable_and u_and_0 (.a(a), .b(b), .y(inst_y1));
     reusable_and u_and_1 (.a(c), .b(d), .y(inst_y2));
 
-    // Verilog-2001 function: one return value, zero simulation time.
+    // 함수 이름에 반환값을 대입한다.
     function my_and;
         input x;
         input z;
@@ -41,7 +30,7 @@ module module_vs_function (
     endfunction
 
     always @(*) begin
-        // These calls describe the two desired calculations.
+        // 같은 함수를 두 입력 쌍에 적용한다.
         func_y1 = my_and(a, b);
         func_y2 = my_and(c, d);
     end

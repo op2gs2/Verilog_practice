@@ -1,29 +1,18 @@
-// ============================================================================
-// EXAMPLE 09 - Continuous assignment versus procedural combinational assignment
-// File: design.v (RTL description)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. wire is a net typically driven by an assign statement.
-//   2. reg is a procedural variable; it does not automatically imply a flip-flop.
-//   3. Both styles below describe the same combinational AND operation.
-//   4. always @(*) automatically infers the signal sensitivity list.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 09. wire와 reg로 기술한 조합 논리 — 설계
+// assign은 넷을 계속 구동한다. always @(*) 안에서는 변수에 절차적으로 대입한다. 모든 경로에서 값을 정하면 reg로도 조합 논리를 기술할 수 있다.
+
 module and_two_ways (
     input wire a, b,
     output wire y_continuous,
-    // Procedural assignment requires a variable output in classic Verilog.
+    // 절차문에서 대입하는 출력은 reg로 선언한다.
     output reg  y_procedural
 );
-    // Continuously evaluate a AND b and drive the net.
+    // 두 입력의 AND로 넷을 구동한다.
     assign y_continuous = a & b;
 
-    // Re-evaluate this block when a referenced input changes.
+    // 읽는 신호가 바뀌면 블록을 다시 실행한다.
     always @(*) begin
-        // Blocking assignment is common in combinational always blocks.
+        // 조합 논리에서는 주로 블로킹 대입을 쓴다.
         y_procedural = a & b;
     end
 endmodule

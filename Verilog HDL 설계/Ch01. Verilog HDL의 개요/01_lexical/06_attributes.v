@@ -1,13 +1,5 @@
-// ============================================================================
-// LEXICAL RULES 6: ATTRIBUTE SYNTAX
-//
-// Attributes are written as (* attribute = constant_value *).
-// They attach metadata to a declaration or other supported construct.
-// An EDA tool might recognize hints such as keep or dont_touch.
-// Attribute names, supported locations, and effects vary by tool.
-// They do not replace the Boolean function specified by the RTL.
-// Never assume a given hint has the same effect in every synthesis tool.
-// ============================================================================
+// 속성 지정
+// (* ... *)는 설계 객체에 메타데이터를 붙이는 표준 문법이다. 개별 속성의 효과는 합성 도구와 설정에 따라 다르다.
 
 `timescale 1ns/1ps
 
@@ -17,9 +9,9 @@ module attributes_example (
     output wire y
 );
 
-    // This metadata is a tool hint, not a Boolean operator.
+    // 도구에 전달하는 힌트이며 논리 연산을 수행하지 않는다.
     (* keep = "true", lesson_tag = "attribute_example" *)
-    // Intermediate net used to demonstrate an attributed declaration.
+    // 속성이 붙은 중간 넷을 사용한다.
     wire and_result;
 
     assign and_result = a & b;

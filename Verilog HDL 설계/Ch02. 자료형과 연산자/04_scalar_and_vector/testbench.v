@@ -1,16 +1,7 @@
-// ============================================================================
-// EXAMPLE 04 - Scalar signals, vectors, and bit selection
-// File: testbench.v (illustrative stimulus and observations)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. A scalar represents one bit; a vector represents several ordered bits.
-//   2. For [7:0], the leftmost bit is bit 7 and the rightmost bit is bit 0.
-//   3. data[3] selects one bit; data[7:4] selects a four-bit slice.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 04. 스칼라와 벡터 — 테스트벤치
+// 범위 없는 wire는 1비트 스칼라다. [7:0]은 8비트 벡터다. 단일 인덱스는 한 비트, 범위는 연속된 여러 비트를 선택한다.
+// 예상 결과 — 10101100에서 7번과 3번 비트는 모두 1이다. 상위 4비트는 1010, 하위 4비트는 1100이다.
+
 `timescale 1ns/1ps
 module testbench;
     reg  [7:0] data;
@@ -21,13 +12,13 @@ module testbench;
         .upper(upper), .lower(lower)
     );
     initial begin
-        // Underscores improve readability but do not change the binary value.
+        // 밑줄은 가독성을 높이며 값에는 영향을 주지 않는다.
         data = 8'b1010_1100; #1;
-        // Inspect the full vector, two selected bits, and two slices.
+        // 전체 입력을 확인한다.
         $display("data = %b", data);
-        // Inspect the full vector, two selected bits, and two slices.
+        // 두 비트를 확인한다.
         $display("data[7]=%b, data[3]=%b", bit7, bit3);
-        // Inspect the full vector, two selected bits, and two slices.
+        // 상위와 하위 절반을 비교한다.
         $display("data[7:4]=%b, data[3:0]=%b", upper, lower);
         $finish;
     end

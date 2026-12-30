@@ -1,39 +1,25 @@
-// ============================================================================
-// LEXICAL RULES 3: STRINGS, IDENTIFIERS, AND RESERVED KEYWORDS
-//
-// Ordinary identifiers begin with a letter or underscore; later characters
-// may include digits, underscores, and dollar signs. Names are case-sensitive.
-// Examples: packet_valid, _temporary, count2.
-// Reserved keywords such as module, wire, reg, assign, always, begin, end,
-// input, and output cannot be ordinary user-defined identifiers.
-//
-// An escaped identifier begins with a backslash and ends at whitespace.
-// Example: \data-out followed by a required separating space.
-// Such identifiers are legal but typically avoided for readability.
-//
-// A quoted string is a sequence of ASCII characters, packed into bits.
-// In Verilog, a sufficiently wide reg vector can hold a string literal.
-// Useful escapes: \n (newline), \t (tab), \" (quote), \\ (backslash).
-// ============================================================================
+// 문자열과 식별자
+// 일반 식별자는 문자나 밑줄로 시작하며 이후에 숫자와 $도 쓸 수 있다. module, wire 같은 예약어는 일반 이름으로 쓸 수 없다.
+// 역슬래시로 시작한 이스케이프 식별자는 공백에서 끝난다. 문자열의 큰따옴표, 탭, 역슬래시, 줄바꿈 표기도 확인한다.
 
 `timescale 1ns/1ps
 
 module strings_identifiers_keywords;
-    // These identifiers differ only by case, which is significant.
+    // Data와 data는 서로 다른 변수다.
     reg Data;
     reg data;
-    // The space before ; ends the escaped identifier.
+    // 세미콜론 앞의 공백이 이스케이프 식별자를 끝낸다.
     wire \data-out ;
-    // Packed bit storage for up to 32 ASCII bytes.
+    // ASCII 문자 32바이트를 담는 벡터다.
     reg [8*32-1:0] message;
 
-    // The space after the identifier is mandatory here.
+    // 여기서도 이름 뒤에 공백이 필요하다.
     assign \data-out = Data & data;
 
     initial begin
         Data = 1'b1;
         data = 1'b0;
-        // Verilog string literal stored in a fixed-width bit vector.
+        // 문자열을 고정 폭 비트 벡터에 저장한다.
         message = "Hello, Verilog!";
 
         $display("message: %0s", message);

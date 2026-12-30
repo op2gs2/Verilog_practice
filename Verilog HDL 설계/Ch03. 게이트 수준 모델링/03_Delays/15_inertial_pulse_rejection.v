@@ -1,23 +1,8 @@
-`timescale 1ns/1ps
+// 15. 관성 지연과 짧은 펄스의 소거
+// 5 ns 지연에서 출력 전환이 일어나기 전에 입력이 원래 값으로 돌아오면 예약된 전환이 취소될 수 있다.
+// 직접 경로에는 두 펄스가 보인다. 지연 경로에서는 2 ns 펄스가 사라지고 8 ns 펄스는 35~43 ns에 보인다. 실제 하드웨어의 필터 성능을 보장하지 않는다.
 
-// ============================================================================
-// 15 - SHORT PULSE REJECTION (INERTIAL DELAY MODELING)
-// ============================================================================
-// A primitive delay normally behaves like an inertial delay in the Verilog
-// event model. If an input pulse is shorter than the pending delay, a future
-// output transition may be cancelled before it takes effect.
-//
-// Here a 5ns BUF delay is compared with:
-//   pulse #1: t=10..12ns, width 2ns -> output is not observed high.
-//   pulse #2: t=30..38ns, width 8ns -> output high t=35..43ns.
-//
-// IMPORTANT:
-//  * This is not an accurate silicon glitch/noise filter.
-//  * Real cells may produce partial analog pulses and have min-pulse specs.
-//  * '#5' is a simulation delay, not a physical delay constraint.
-//  * Do not equate all '#' constructs with inertial delay. Procedural
-//    nonblocking assignments can model scheduled events differently.
-// ============================================================================
+`timescale 1ns/1ps
 
 module inertial_pulse_rejection (
     input wire a,
@@ -36,10 +21,10 @@ module tb_inertial_pulse_rejection;
         $monitor("t=%0.3f ns  a=%b direct=%b gate5=%b assign5=%b",
                  $realtime,a,y0,y1,y2);
         a=0;
-        #10 a=1; // 10ns
-        #2  a=0; // 12ns. The 2ns pulse is filtered in gate5/assign5.
-        #18 a=1; // 30ns
-        #8  a=0; // 38ns. The 8ns pulse reaches outputs after 5ns.
+        #10 a=1; // 10 ns에 첫 펄스가 시작된다.
+        #2  a=0; // 12 ns에 끝나므로 지연 경로에는 나타나지 않는다.
+        #18 a=1; // 30 ns에 두 번째 펄스가 시작된다.
+        #8  a=0; // 38 ns에 끝나며 두 전환 모두 5 ns 뒤에 전달된다.
         #12 $finish;
     end
 endmodule

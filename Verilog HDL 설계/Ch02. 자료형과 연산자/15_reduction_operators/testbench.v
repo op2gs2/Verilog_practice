@@ -1,17 +1,7 @@
-// ============================================================================
-// EXAMPLE 15 - Reduction operators
-// File: testbench.v (illustrative stimulus and observations)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. A unary reduction operator processes every bit of a single vector.
-//   2. &data is 1 only if all bits are 1.
-//   3. |data is 1 if at least one bit is 1.
-//   4. ^data is odd parity: 1 if the number of one-bits is odd.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 15. 축약 연산자 — 테스트벤치
+// 한 벡터의 모든 비트를 결합해 결과 한 비트를 만든다. AND는 전부 1인지, OR는 하나라도 1인지, XOR는 1의 개수가 홀수인지 검사한다.
+// 예상 결과 — 1011의 축약 AND, OR, XOR, NAND, NOR 결과는 순서대로 0, 1, 1, 1, 0이다.
+
 `timescale 1ns/1ps
 module testbench;
     reg [3:0] data;
@@ -21,14 +11,14 @@ module testbench;
         .odd_parity(odd_parity),.nand_all(nand_all),.nor_all(nor_all)
     );
     initial begin
-        // Three one-bits produce odd parity = 1.
+        // 1이 세 개이므로 홀수다.
         data=4'b1011; #1;
-        // Review one-bit results for each reduction operation.
+        // 각 결과가 한 비트임을 확인한다.
         $display("data=%b, &=%b, |=%b, ^=%b, ~&=%b, ~|=%b",
                  data,all_ones,any_one,odd_parity,nand_all,nor_all);
-        // All-zero data makes Reduction OR = 0.
+        // 모두 0이면 축약 OR도 0이다.
         data=4'b0000; #1;
-        // Review one-bit results for each reduction operation.
+        // 첫 입력과 비교한다.
         $display("data=%b, &=%b, |=%b, ^=%b",data,all_ones,any_one,odd_parity);
         $finish;
     end

@@ -1,20 +1,8 @@
-`timescale 1ns/1ps
+// 17. 분배법칙과 논리적 동등성
+// (a AND b) OR (a AND c)는 a AND (b OR c)와 같다. 세 입력의 이진 조합 8개를 대입해 두 구조의 출력을 비교한다.
+// 논리 함수가 같아도 합성 결과의 면적이나 경로 지연은 달라질 수 있다.
 
-// ============================================================================
-// 17 - FUNCTIONAL EQUIVALENCE DOES NOT REQUIRE STRUCTURAL IDENTITY
-// ============================================================================
-// Boolean distributive law:
-//   (a & b) | (a & c) == a & (b | c)
-//
-// Two algebraic descriptions produce the same 0/1 truth table even though
-// their initial logic graphs differ. Logic synthesis can factor and map the
-// logic to library cells (AND, NAND, AOI/OAI, etc.).
-//
-// Synthesis must preserve defined functional behavior under its assumptions.
-// Exact primitive count, module boundary, power, delay, or placement is NOT
-// automatically preserved. Formal equivalence checking is commonly used to
-// compare pre- and post-synthesis behavior.
-// ============================================================================
+`timescale 1ns/1ps
 
 module logic_equivalence (
     input wire a,b,c,
@@ -28,8 +16,7 @@ module logic_equivalence (
     or  u3(y_unfactored,w1,w2);
     assign y_factored = a & (b | c);
     assign equivalent = (y_unfactored === y_factored);
-    // '===' produces a known 0/1 for exact 4-state comparison.
-    // The equivalence comparison output is a SIMULATION illustration.
+    // ===는 x와 z까지 구별해 0이나 1을 낸다. 여기서는 시뮬레이션 비교용이다.
 endmodule
 
 module tb_logic_equivalence;

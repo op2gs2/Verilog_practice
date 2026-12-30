@@ -1,17 +1,7 @@
-// ============================================================================
-// EXAMPLE 18 - Conditional operator and 2-to-1 multiplexer
-// File: testbench.v (illustrative stimulus and observations)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. condition ? true_value : false_value selects between two expressions.
-//   2. A one-bit select of 1 chooses a; a select of 0 chooses b.
-//   3. This is commonly synthesized as a 2-to-1 multiplexer.
-//   4. When select is x/z, Verilog may merge corresponding data bits.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 18. 조건 연산자와 멀티플렉서 — 테스트벤치
+// select ? a : b는 선택 신호가 1이면 a, 0이면 b를 고른다. 1비트 선택 신호가 x나 z이면 두 후보의 같은 비트는 유지하고 다른 비트는 x가 된다.
+// 예상 결과 — select=0이면 8'h55, select=1이면 8'haa다.
+
 `timescale 1ns/1ps
 module testbench;
     reg select;
@@ -19,15 +9,15 @@ module testbench;
     wire [7:0] y;
     mux_example dut (.select(select),.a(a),.b(b),.y(y));
     initial begin
-        // Choose distinct byte patterns to see which path is selected.
+        // 두 바이트를 쉽게 구별하도록 정한다.
         a=8'hAA; b=8'h55;
-        // False selects b, which is 0x55.
+        // 0으로 b를 선택한다.
         select=0; #1;
-        // False selects b, which is 0x55.
+        // 55가 나오는지 확인한다.
         $display("select=0 -> y=%h (b=55)",y);
-        // True selects a, which is 0xAA.
+        // 1로 a를 선택한다.
         select=1; #1;
-        // True selects a, which is 0xAA.
+        // AA가 나오는지 확인한다.
         $display("select=1 -> y=%h (a=AA)",y);
         $finish;
     end

@@ -1,20 +1,8 @@
-`timescale 1ns/1ps
+// 04. 게이트 인스턴스 배열
+// [3:0]을 인스턴스 이름에 붙이면 게이트 네 개를 나란히 만든다. 벡터는 비트별로 연결되며 스칼라 en은 모든 게이트에 공통으로 연결된다.
+// 1010과 1100의 AND는 1000이다. en=0일 때 마스크 출력은 0000이다.
 
-// ============================================================================
-// 04 - ARRAYS OF GATE PRIMITIVE INSTANCES
-// ============================================================================
-// Example: and g_and[3:0] (y, a, b);
-//
-// This elaborates FOUR AND gate instances (not four sequential evaluations).
-// With four-bit vectors, each instance receives corresponding input bits:
-//   g_and[0]: y[0] = a[0] & b[0]
-//   g_and[1]: y[1] = a[1] & b[1]
-//   g_and[2]: y[2] = a[2] & b[2]
-//   g_and[3]: y[3] = a[3] & b[3]
-//
-// An input scalar used on the gate array is connected to each instance.
-// This creates a shared ENABLE, not four software calls.
-// ============================================================================
+`timescale 1ns/1ps
 
 module gate_instance_arrays (
     input  wire [3:0] a,
@@ -29,7 +17,7 @@ module gate_instance_arrays (
     and g_mask[3:0] (y_mask, a, en);
     not g_inv[3:0] (y_invert, a);
 
-    // This continuous vector expression is functionally equivalent to g_and.
+    // 벡터 연속 할당과 g_and 배열의 결과를 비교한다.
     assign y_assign = a & b;
 endmodule
 

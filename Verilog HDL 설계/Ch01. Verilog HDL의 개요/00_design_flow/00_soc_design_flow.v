@@ -1,38 +1,14 @@
-// ============================================================================
-// DIGITAL SoC DEVELOPMENT FLOW (READING-ONLY EXAMPLE)
-//
-// Stage 1 - Specification:
-//   Define inputs, outputs, timing requirements, behavior, and PPA targets.
-//   Example: inspect one 8-bit command per clock and flag opcode 8'hA5.
-// Stage 2 - Architecture and microarchitecture:
-//   Divide the design into datapath, controller, registers, FSMs, and interfaces.
-//   Decide precisely when each input is sampled and when outputs change.
-// Stage 3 - RTL design:
-//   Use combinational logic (assign / always @(*)) and clocked logic.
-//   Instantiate modules to create a reusable hardware hierarchy.
-// Stage 4 - Functional verification:
-//   A testbench drives inputs and compares actual outputs against expectations.
-//   Test reset behavior, corner cases, sequences, and invalid inputs.
-// Stage 5 - Quality checks and logic synthesis:
-//   Review coding style, implicit nets, reset handling, and clock domains.
-//   Translate synthesizable RTL into a technology-dependent netlist.
-// Stage 6 - Physical implementation:
-//   FPGA: map, place, route, and generate a configuration bitstream.
-//   ASIC: floorplan, place, build clock trees, route, and sign off.
-// Stage 7 - Validation and system integration:
-//   Validate hardware behavior, measure timing/power, and integrate HW/SW.
-//
-// KEY DISTINCTION:
-//   A synthesizable RTL module describes intended hardware.
-//   A testbench describes a verification environment, not chip circuitry.
-//   Simulation delays and display tasks do not specify physical timing.
-//
-// This intentionally empty module is only a place to attach these notes.
-// ============================================================================
+// 디지털 SoC 설계 흐름
+// 명세에서 입출력, 처리율, 지연, 전력·성능·면적(PPA) 목표를 정한다. 예를 들어 매 클록마다 8비트 명령 하나를 검사해 A5를 표시한다.
+// 아키텍처를 데이터 경로, 제어기, 레지스터, 상태 기계, 인터페이스로 나누고 입력을 읽는 시점과 출력이 바뀌는 시점을 정한다.
+// 조합 논리와 순차 논리를 RTL로 기술하고 하위 모듈을 연결한다. 테스트벤치로 리셋, 경계값, 연속 입력, 잘못된 입력을 검사한다.
+// 암시적 넷, 리셋, 클록 도메인을 점검한 뒤 합성하여 대상 기술에 맞는 넷리스트를 얻는다.
+// FPGA에서는 매핑·배치·배선을 거쳐 비트스트림을 만든다. ASIC에서는 평면 계획, 배치, 클록 트리 합성, 배선과 최종 검증을 거친다.
+// 실물에서 기능·타이밍·전력을 확인하고 소프트웨어와 통합한다. 시뮬레이션 지연과 출력 태스크는 물리 타이밍을 지정하지 않는다.
 
 `timescale 1ns/1ps
 
-// No ports or logic: this module is deliberately an empty reading aid.
+// 설계 흐름을 읽기 위한 빈 모듈이므로 포트와 논리가 없다.
 module soc_design_flow_notes;
 
 endmodule

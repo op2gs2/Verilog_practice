@@ -1,26 +1,14 @@
-// ============================================================================
-// EXAMPLE 01 - Four-state equality: == versus ===
-// File: design.v (RTL description)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. Verilog models four logic values: 0, 1, x (unknown), and z (high impedance).
-//   2. Logical equality (==) can produce x when an operand contains an unknown bit.
-//   3. Case equality (===) compares x and z literally and always returns 0 or 1.
-//   4. This is a simulation/verification illustration, not a physical X sensor.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
-// The DUT provides two views of the same input bit.
+// 01. 4상태 논리와 동등 비교 — 설계
+// 0, 1, x(미지 값), z(고임피던스)를 구분한다. ==는 판단이 불가능하면 x를 반환한다. ===는 x와 z까지 그대로 비교해 0 또는 1을 반환한다.
+
 module x_compare (
     input  wire a,
     output wire result_eq,
     output wire result_case
 );
-    // An unknown operand makes the result of logical equality unknown.
+    // x와의 일반 동등 비교 결과는 x다.
     assign result_eq   = (a ==  1'bx);
 
-    // Case equality reports 1 exactly when the input is x.
+    // 입력이 정확히 x일 때만 1을 반환한다.
     assign result_case = (a === 1'bx);
 endmodule

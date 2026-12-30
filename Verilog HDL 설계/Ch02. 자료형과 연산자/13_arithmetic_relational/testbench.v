@@ -1,17 +1,7 @@
-// ============================================================================
-// EXAMPLE 13 - Arithmetic, relational, and equality operators
-// File: testbench.v (illustrative stimulus and observations)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. Addition can require one extra bit for a carry-out.
-//   2. Two 8-bit unsigned operands may produce a 16-bit multiplication result.
-//   3. Integer division truncates the fractional part; % returns the remainder.
-//   4. Comparison operators return a one-bit truth value for known inputs.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 13. 산술·관계·동등 연산 — 테스트벤치
+// 8비트 두 수의 합에는 최대 9비트, 곱에는 최대 16비트가 필요하다. 나눗셈과 나머지는 제수가 0일 때 이 예제에서 0을 반환하도록 정했다.
+// 예상 결과 — a=10, b=3이면 합 13, 차 7, 곱 30, 정수 몫 3, 나머지 1이다. a>b는 1, a==b는 0이다.
+
 `timescale 1ns/1ps
 module testbench;
     reg [7:0] a,b;
@@ -25,13 +15,13 @@ module testbench;
         .greater(greater),.equals(equals)
     );
     initial begin
-        // Use decimal literals: ten and three.
+        // 십진수 10과 3을 넣는다.
         a=8'd10; b=8'd3; #1;
-        // Display the arithmetic values and comparison flags.
+        // 합과 차와 곱을 확인한다.
         $display("10+3=%0d, 10-3=%0d, 10*3=%0d",sum9,subtract,product);
-        // Inside a display format string, %% prints a literal percent sign.
+        // 형식 문자열에서 %%는 문자 % 하나를 출력한다.
         $display("10/3=%0d, 10%%3=%0d",quotient,remainder);
-        // Display the arithmetic values and comparison flags.
+        // 대소 관계와 동등 여부를 확인한다.
         $display("a>b=%b, a==b=%b",greater,equals);
         $finish;
     end

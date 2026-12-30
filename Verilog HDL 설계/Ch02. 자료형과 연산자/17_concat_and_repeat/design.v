@@ -1,19 +1,8 @@
-// ============================================================================
-// EXAMPLE 17 - Concatenation and replication operators
-// File: design.v (RTL description)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. {a,b} forms a vector with a as the high bits and b as the low bits.
-//   2. {2{a}} repeats the bit sequence a two times.
-//   3. {WIDTH{1'b0}} builds WIDTH zero bits using a constant repetition count.
-//   4. Concatenation is useful for packet fields, masks, and data assembly.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 17. 결합과 반복 — 설계
+// {a,b}는 왼쪽에 a, 오른쪽에 b를 놓는다. {N{a}}는 a를 상수 N번 반복한다.
+
 module concat_example #(
-    // This parameter controls the width of the zero output.
+    // 0으로 채울 폭을 정한다.
     parameter WIDTH = 8
 )(
     input  wire [3:0] a,b,
@@ -21,10 +10,10 @@ module concat_example #(
     output wire [7:0] repeated,
     output wire [WIDTH-1:0] zeros
 );
-    // Place a in bits [7:4] and b in bits [3:0].
+    // 상위에 a, 하위에 b를 놓는다.
     assign concatenated = {a,b};
-    // Repeat the four-bit a pattern to form eight bits.
+    // 4비트 패턴 a를 두 번 복제한다.
     assign repeated = {2{a}};
-    // Create exactly WIDTH zeros without an ambiguous literal width.
+    // 폭에 맞춰 0을 반복한다.
     assign zeros = {WIDTH{1'b0}};
 endmodule

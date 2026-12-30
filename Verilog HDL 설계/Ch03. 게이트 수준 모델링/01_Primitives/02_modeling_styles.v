@@ -1,22 +1,8 @@
-`timescale 1ns/1ps
+// 02. 구조적 모델링과 데이터 흐름·절차적 모델링
+// 같은 논리식 (a AND b) OR c를 게이트 연결, 연속 할당, 절차문으로 비교한다. 세 조합 출력은 입력 변화에 반응한다.
+// 레지스터 출력은 리셋과 클록 에지의 영향을 받는다. 입력을 바꾼 직후와 상승 에지 직후를 비교한다.
 
-// ============================================================================
-// 02 - STRUCTURAL, DATAFLOW, AND PROCEDURAL MODELING IN ONE MODULE
-// ============================================================================
-// Structural description: explicitly instantiate AND / OR gates or submodules.
-// Dataflow description: write a continuous logical relationship with 'assign'.
-// Procedural description: use 'always' or 'initial' statements for operations
-//   subject to event / time control.
-//
-// These styles CAN coexist inside the same Verilog module and source file.
-// 'assign' is NOT procedural code; it continuously drives a net.
-// The blocking '=' inside always @(*) models combinational logic here.
-// The nonblocking '<=' inside always @(posedge clk) describes a register.
-//
-// IMPORTANT: Procedural ordering is a simulation concept. Hardware blocks
-// run concurrently. One 'always' block does not execute after another merely
-// because its source code appears below it.
-// ============================================================================
+`timescale 1ns/1ps
 
 module modeling_styles (
     input  wire clk,
@@ -31,20 +17,19 @@ module modeling_styles (
 );
     wire w_and;
 
-    // 1) Structural: explicitly connect two gate instances.
+    // 구조적으로 AND와 OR 게이트를 연결한다.
     and g0 (w_and, a, b);
     or  g1 (structural_out, w_and, c);
 
-    // 2) Dataflow: mathematically equivalent combinational function.
+    // 데이터 흐름 방식으로 같은 조합 논리를 기술한다.
     assign dataflow_out = (a & b) | c;
 
-    // 3) Procedural combinational logic.
+    // 절차문에서도 매번 값을 정하면 조합 회로가 된다.
     always @(*) begin
         procedural_out = (a & b) | c;
     end
 
-    // 4) Procedural sequential logic.
-    //    registered_out changes only at a rising clock edge or reset edge.
+    // 순차 회로의 출력은 상승 에지 또는 비동기 리셋에서 갱신된다.
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n)
             registered_out <= 1'b0;
@@ -68,7 +53,7 @@ module tb_modeling_styles;
         a = 0; b = 0; c = 0;
         #2 rst_n = 1;
         #3 a = 1; b = 1;
-        #5 clk = 1;   // Register captures the combinational value.
+        #5 clk = 1;   // 레지스터가 조합 논리 결과를 저장한다.
         #5 clk = 0; a = 0;
         #5 clk = 1;
         #5 $finish;

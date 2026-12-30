@@ -1,29 +1,18 @@
-// ============================================================================
-// EXAMPLE 07 - Parameter and localparam constants
-// File: design.v (RTL description)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. parameter sets a value for each module instance at elaboration time.
-//   2. localparam defines an internal constant that instantiating modules cannot override.
-//   3. WIDTH-1:0 declares exactly WIDTH bits when WIDTH is positive.
-//   4. {WIDTH{1'b1}} repeats the one-bit value 1 WIDTH times.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 07. parameter와 localparam — 설계
+// 인스턴스별로 parameter를 재정의할 수 있다. localparam은 모듈 내부에서 정해지며 외부에서 직접 재정의할 수 없다.
+
 module width_configurable #(
-    // WIDTH defaults to eight unless the instance overrides it.
+    // WIDTH의 기본값은 8이다.
     parameter WIDTH = 8
 )(
-    // Both ports scale with the same WIDTH constant.
+    // 양쪽 포트가 같은 폭을 사용한다.
     input  wire [WIDTH-1:0] data_in,
     output wire [WIDTH-1:0] data_out,
     output wire [WIDTH-1:0] max_value
 );
-    // MAX_COUNT is derived from WIDTH and cannot be overridden directly.
+    // WIDTH에 맞춰 MAX_COUNT를 계산한다.
     localparam [WIDTH-1:0] MAX_COUNT = {WIDTH{1'b1}};
     assign data_out  = data_in;
-    // Expose the generated all-ones value for illustration.
+    // 모든 비트가 1인 값을 출력한다.
     assign max_value = MAX_COUNT;
 endmodule

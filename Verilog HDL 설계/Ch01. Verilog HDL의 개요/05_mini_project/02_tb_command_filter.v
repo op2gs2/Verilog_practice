@@ -1,11 +1,5 @@
-// ============================================================================
-// MINI PROJECT TESTBENCH: ACCEPT, BLOCK, IDLE, AND RESET
-//
-// The testbench applies valid/blocked/normal opcodes and compares outputs.
-// A helper task packages one clock-aligned transaction and its expectation.
-// The checks include consecutive blocked commands and asynchronous reset.
-// This module illustrates testbench organization, not a hardware IP.
-// ============================================================================
+// 명령 필터 검증
+// 정상·차단·유휴 입력에서 유효, 통과, 경보 세 플래그를 함께 검사한다. 앞 주기의 판정이 남는지도 확인한다.
 
 `timescale 1ns/1ps
 
@@ -23,7 +17,7 @@ module tb_command_filter;
 
     always #5 clk = ~clk;
 
-    // Encapsulate one transaction and expected flag values.
+    // 한 번의 입력과 예상 플래그를 태스크로 묶는다.
     task check_command;
         input test_valid;
         input [7:0] test_opcode;
@@ -31,12 +25,12 @@ module tb_command_filter;
         input expected_pass;
         input expected_alert;
         begin
-            // Drive new inputs before the next rising edge.
+            // 상승 에지 전에 입력을 바꾼다.
             @(negedge clk);
             valid_in = test_valid;
             opcode_in = test_opcode;
             @(posedge clk);
-            // Allow all registered outputs to update before comparison.
+            // 모든 출력 갱신이 끝난 뒤 비교한다.
             #1;
             if ({valid_out, pass_out, alert_out} !==
                 {expected_valid, expected_pass, expected_alert}) begin
@@ -58,12 +52,12 @@ module tb_command_filter;
         end
         @(negedge clk); rst_n = 1;
 
-        // Normal command should pass.
+        // 정상 명령은 통과해야 한다.
         check_command(1'b1, 8'h10, 1, 1, 0);
-        // Blocked command should raise an alert.
+        // 차단 명령은 경보를 발생시켜야 한다.
         check_command(1'b1, 8'hA5, 1, 0, 1);
         check_command(1'b1, 8'hA5, 1, 0, 1);
-        // Idle cycles must not report a command.
+        // 유휴 주기에는 명령 처리 표시가 없어야 한다.
         check_command(1'b0, 8'hA5, 0, 0, 0);
         check_command(1'b1, 8'hFF, 1, 1, 0);
 

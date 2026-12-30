@@ -1,29 +1,17 @@
-// ============================================================================
-// EXAMPLE 02 - Wire, tri, and shared buses
-// File: design.v (RTL description)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. A net is driven by connected sources rather than storing a value itself.
-//   2. wire and tri have the same resolution behavior; tri emphasizes three-state intent.
-//   3. Driving z means the source does not actively force a 0 or a 1.
-//   4. Two equally strong drivers forcing opposite values create an x in simulation.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
-// Both sources drive a single resolved net.
+// 02. 공유 버스와 고임피던스 — 설계
+// wire와 tri의 구동값 결정 규칙은 같다. z는 해당 드라이버가 0이나 1을 강제하지 않는 상태다.
+
 module tri_bus_example (
     input  wire en_a,
     input  wire en_b,
     input  wire data_a,
     input  wire data_b,
-    // Using wire here would have the same functional behavior.
+    // 여기서는 wire로 바꿔도 같은 결과를 얻는다.
     output tri  shared_bus
 );
-    // Source A either drives data_a or disconnects logically with z.
+    // A는 data_a를 내보내거나 버스를 해제한다.
     assign shared_bus = en_a ? data_a : 1'bz;
-    // Source B independently drives data_b or z.
+    // B도 독립적으로 구동 여부를 정한다.
     assign shared_bus = en_b ? data_b : 1'bz;
 
 endmodule

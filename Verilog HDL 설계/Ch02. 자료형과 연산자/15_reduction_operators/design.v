@@ -1,30 +1,19 @@
-// ============================================================================
-// EXAMPLE 15 - Reduction operators
-// File: design.v (RTL description)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. A unary reduction operator processes every bit of a single vector.
-//   2. &data is 1 only if all bits are 1.
-//   3. |data is 1 if at least one bit is 1.
-//   4. ^data is odd parity: 1 if the number of one-bits is odd.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 15. 축약 연산자 — 설계
+// 한 벡터의 모든 비트를 결합해 결과 한 비트를 만든다. AND는 전부 1인지, OR는 하나라도 1인지, XOR는 1의 개수가 홀수인지 검사한다.
+
 module reduction_example (
     input  wire [3:0] data,
     output wire all_ones,any_one,odd_parity,
     output wire nand_all,nor_all
 );
-    // Reduction AND maps many bits to one bit.
+    // 모든 비트가 1인지 검사한다.
     assign all_ones  = &data;
-    // Reduction OR detects any asserted input bit.
+    // 1이 있는지 검사한다.
     assign any_one   = |data;
-    // Reduction XOR calculates odd parity.
+    // 홀수 패리티를 구한다.
     assign odd_parity= ^data;
-    // Negated reduction AND.
+    // 축약 AND를 반전한다.
     assign nand_all  = ~&data;
-    // Negated reduction OR.
+    // 축약 OR를 반전한다.
     assign nor_all   = ~|data;
 endmodule

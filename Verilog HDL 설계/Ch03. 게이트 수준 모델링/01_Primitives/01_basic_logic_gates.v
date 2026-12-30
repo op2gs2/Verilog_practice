@@ -1,23 +1,9 @@
-`timescale 1ns/1ps
+// 01. 기본 논리 게이트와 4상태 논리
+// and, nand, or, nor, xor, xnor는 출력 다음에 입력을 나열한다. buf와 not은 마지막 단자가 입력이고 그 앞이 출력이다.
+// 게이트는 모듈 안에서 인스턴스화한다. initial과 always에서는 게이트에 연결한 입력을 바꿀 수 있다.
+// assign으로 z를 직접 전달할 수 있지만 buf와 not에 z가 들어가면 출력은 x다.
 
-// ============================================================================
-// 01 - BASIC LOGIC GATE PRIMITIVES
-// ============================================================================
-// Goal:
-//   Learn the built-in Verilog gate keywords and their port order.
-//
-// Major concepts:
-//   1. Gate primitives are structural module items, not procedural statements.
-//   2. Gate pins are positional: (output, input1, input2, ...).
-//   3. AND, NAND, OR, NOR, XOR, XNOR support multiple inputs.
-//   4. BUF and NOT each have one INPUT but may have one or more OUTPUTS.
-//   5. Verilog uses four-state values 0, 1, X (unknown), Z (high impedance).
-//      In the BUF/NOT primitive truth tables, a Z input produces X output.
-//   6. 'assign y = a;' transfers Z; 'buf (y, a);' treats Z as unknown.
-//
-// 'initial' and 'always' cannot contain gate instantiations. They may drive
-// signals connected to already-instantiated gates, as shown in the testbench.
-// ============================================================================
+`timescale 1ns/1ps
 
 module basic_logic_gates (
     input  wire a,
@@ -64,7 +50,7 @@ module tb_basic_logic_gates;
         #10 a = 1; b = 0;
         #10 b = 1;
         #10 a = 1'bx;
-        #10 a = 1'bz; // For BUF/NOT, a Z input becomes an X output.
+        #10 a = 1'bz; // buf와 not은 고임피던스 입력을 미지 값으로 처리한다.
         #10 $finish;
     end
 endmodule

@@ -1,17 +1,6 @@
-// ============================================================================
-// EXAMPLE 03 - Additional Verilog net types
-// File: design.v (RTL description)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. wand combines the values of its drivers using wired-AND resolution.
-//   2. wor combines driver values using wired-OR resolution.
-//   3. tri0 and tri1 provide default pull-down and pull-up values.
-//   4. supply0 and supply1 represent strong constant logic supplies.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 03. 특수 넷의 구동값 결정 — 설계
+// wand와 wor는 여러 구동값을 각각 AND와 OR로 결합한다. tri0와 tri1은 다른 구동이 없을 때 기본 풀다운과 풀업을 제공한다.
+
 module special_net_example (
     output wire and_result,
     output wire or_result,
@@ -20,26 +9,26 @@ module special_net_example (
     output wire gnd_result,
     output wire vdd_result
 );
-    // Multiple drivers of this net are combined using AND resolution.
+    // 여러 값을 AND로 결합한다.
     wand wired_and;
-    // Multiple drivers of this net are combined using OR resolution.
+    // 여러 값을 OR로 결합한다.
     wor  wired_or;
-    // If no other source drives the net, its resolved value is 0.
+    // 외부 구동이 없으면 0이다.
     tri0 default_low;
-    // If no other source drives the net, its resolved value is 1.
+    // 외부 구동이 없으면 1이다.
     tri1 default_high;
-    // A supply0 net resolves to logic 0.
+    // 접지에 해당하는 논리 0이다.
     supply0 gnd;
-    // A supply1 net resolves to logic 1.
+    // 전원에 해당하는 논리 1이다.
     supply1 vdd;
 
-    // Demonstrate the resolution of competing source values.
+    // wand의 첫 번째 구동값은 1이다.
     assign wired_and = 1'b1;
-    // Demonstrate the resolution of competing source values.
+    // 0도 연결하면 AND 결과는 0이다.
     assign wired_and = 1'b0;
-    // Demonstrate the resolution of competing source values.
+    // wor의 첫 번째 구동값은 1이다.
     assign wired_or  = 1'b1;
-    // Demonstrate the resolution of competing source values.
+    // 0도 연결하면 OR 결과는 1이다.
     assign wired_or  = 1'b0;
 
     assign and_result   = wired_and;

@@ -1,45 +1,34 @@
-// ============================================================================
-// EXAMPLE 12 - Simulation delay controls and time units
-// File: testbench.v (illustrative stimulus and observations)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. `timescale 1ns/1ps sets a 1-nanosecond time unit and 1-picosecond precision.
-//   2. #10 suspends the current procedural thread for ten time units.
-//   3. A delay is for simulation timing; it is not a general synthesizable delay circuit.
-//   4. Time advances cumulatively: a #10 after #1 reaches 11 ns.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
-// The testbench uses the same simulation time units.
+// 12. 시뮬레이션 시간과 지연 — 테스트벤치
+// `timescale 1ns/1ps에서 #10은 현재 절차의 진행을 10 ns 늦춘다. 같은 순차 블록의 대기 시간은 누적된다.
+// 예상 결과 — 관찰 시각과 y는 각각 1 ns에서 0, 12 ns에서 1, 18 ns에서 0이다.
+
 `timescale 1ns/1ps
 module testbench;
     reg a;
     wire y;
     passthrough dut (.a(a), .y(y));
     initial begin
-        // Start with a zero input.
+        // 입력을 0으로 시작한다.
         a=0;
-        // Wait one nanosecond before the first observation.
+        // 1 ns 기다린다.
         #1;
-        // The $time system function reports the current simulation time.
+        // $time으로 첫 시각을 읽는다.
         $display("time=%0d ns, y=%b", $time, y);
-        // Advance ten more nanoseconds to 11 ns.
+        // 10 ns 더 기다려 11 ns에 도달한다.
         #10;
-        // Change the input to one.
+        // 입력을 1로 바꾼다.
         a=1;
-        // Wait one nanosecond before the first observation.
+        // 1 ns 뒤에 확인한다.
         #1;
-        // The $time system function reports the current simulation time.
+        // 12 ns의 결과를 출력한다.
         $display("time=%0d ns, y=%b", $time, y);
-        // Advance five nanoseconds before the next input change.
+        // 5 ns를 더 기다린다.
         #5;
-        // Start with a zero input.
+        // 입력을 다시 0으로 만든다.
         a=0;
-        // Wait one nanosecond before the first observation.
+        // 1 ns 더 기다린다.
         #1;
-        // The $time system function reports the current simulation time.
+        // 18 ns의 결과를 출력한다.
         $display("time=%0d ns, y=%b", $time, y);
         $finish;
     end

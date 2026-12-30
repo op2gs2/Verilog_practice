@@ -1,21 +1,8 @@
-`timescale 1ns/1ps
+// 06. 3상태 버퍼와 인버터
+// bufif1과 notif1은 제어가 1일 때, bufif0과 notif0은 0일 때 활성화된다. 활성 상태에서 buf 계열은 전달하고 not 계열은 반전한다.
+// 비활성 드라이버는 z를 낸다. 다른 드라이버가 같은 넷을 구동하면 실제 관찰값은 z와 다를 수 있다.
 
-// ============================================================================
-// 06 - TRI-STATE GATE PRIMITIVES
-// ============================================================================
-//   bufif1(out, data, enable): data when enable=1, otherwise Z.
-//   bufif0(out, data, enable): data when enable=0, otherwise Z.
-//   notif1(out, data, enable): ~data when enable=1, otherwise Z.
-//   notif0(out, data, enable): ~data when enable=0, otherwise Z.
-//
-// Z = a high-impedance DRIVER, not the logic value zero.
-// Unknown enable/data values require four-state resolution rules.
-// This demo uses only 0/1 for data and enable to make the truth table clear.
-//
-// IMPORTANT: Typical FPGA internal logic does not have freely usable
-// tri-state routing. I/O tri-states or target-specific primitives may be
-// supported; internal tri-states are usually handled with multiplexers.
-// ============================================================================
+`timescale 1ns/1ps
 
 module tristate_gates (
     input wire data, en,

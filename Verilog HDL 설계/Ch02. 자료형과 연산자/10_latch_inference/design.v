@@ -1,38 +1,26 @@
-// ============================================================================
-// EXAMPLE 10 - Unintentional latch inference
-// File: design.v (RTL description)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. A variable in a combinational always block should be assigned on every path.
-//   2. If en is 0 and q is not assigned, the old q value must be preserved.
-//   3. That hold behavior can infer a level-sensitive latch.
-//   4. A default assignment makes the alternate block fully combinational.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
-// This example deliberately demonstrates an unsafe incomplete assignment.
+// 10. 불완전한 대입과 래치 추론 — 설계
+// 조합 블록의 일부 경로에서 출력값이 정해지지 않으면 이전 값을 기억할 래치가 생길 수 있다. 블록 첫머리에 기본값을 주면 이를 예방할 수 있다.
+
 module accidental_latch (
     input  wire en, data_in,
     output reg  q
 );
     always @(*) begin
-        // No else branch exists; q retains its prior value when en is 0.
+        // else가 없어 비활성일 때 이전 값을 유지한다.
         if (en)
             q = data_in;
     end
 endmodule
 
-// This version provides a value on all control paths.
+// 이 구현에서는 모든 경로에서 출력이 정해진다.
 module safe_comb (
     input  wire en, data_in,
     output reg  q
 );
     always @(*) begin
-        // A default value eliminates the need to hold the previous value.
+        // 기본값이 있으므로 기억할 필요가 없다.
         q = 1'b0;
-        // When en is 0, the default assignment keeps q at zero.
+        // en이 0이면 기본값이 남는다.
         if (en)
             q = data_in;
     end

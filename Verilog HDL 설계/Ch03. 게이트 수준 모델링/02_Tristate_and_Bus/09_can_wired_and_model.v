@@ -1,23 +1,9 @@
-`timescale 1ns/1ps
+// 09. CAN의 우성·열성 비트와 중재
+// 우성 0은 버스를 0으로 구동한다. 열성 1은 구동을 해제하고 tri1의 풀업을 이용한다. 하나라도 0을 보내면 버스는 0이 된다.
+// 중재 중 1을 보낸 노드가 0을 관측하면 중재에서 진다. 모든 노드가 버스를 읽을 수 있지만 송신 중인 노드끼리 경쟁한다.
+// CAN 식별자는 메시지를 구분한다. 이 모델은 CAN_H와 CAN_L의 차동 전압, 종단, 오류 처리 등을 생략했다.
 
-// ============================================================================
-// 09 - CONCEPTUAL CAN BUS WIRED-AND MODEL (NOT A REAL TRANSCEIVER)
-// ============================================================================
-// CAN defines DOMINANT = logic 0 and RECESSIVE = logic 1.
-// In a simplified digital model:
-//   tx_bit=0 -> driver actively drives 0 (dominant).
-//   tx_bit=1 -> driver releases bus (Z); weak pull-up resolves to 1.
-// Therefore the bus is 0 whenever ANY active node drives dominant.
-//
-// A 'tri1' net supplies a weak logic 1 when no stronger driver is active.
-// Its role here is a LOGIC abstraction of recessive, NOT a physical model
-// of CAN_H/CAN_L, line termination, fault tolerance, or voltage levels.
-//
-// During the arbitration field, a transmitting node that sends recessive 1
-// but samples dominant 0 detects arbitration loss. All nodes can observe the
-// bus; only simultaneously transmitting nodes participate in arbitration.
-// Arbitration IDs identify messages, not unique ECU addresses.
-// ============================================================================
+`timescale 1ns/1ps
 
 module can_wired_and_model (
     input wire tx_a, tx_b,
@@ -28,7 +14,7 @@ module can_wired_and_model (
     tri1 shared_bus;
     wire drive_a,drive_b;
 
-    // Invert TX: 0 enables dominant driver; 1 releases the line.
+    // 송신값을 반전해 0을 보낼 때만 드라이버를 켠다.
     assign drive_a = ~tx_a;
     assign drive_b = ~tx_b;
     bufif1 driver_a (shared_bus, 1'b0, drive_a);
@@ -45,11 +31,11 @@ module tb_can_wired_and_model;
     can_wired_and_model dut(tx_a,tx_b,arbit_a,arbit_b,rx_bus,lost_a,lost_b);
     initial begin
         arbit_a=1; arbit_b=1;
-        tx_a=1; tx_b=1; // Both release: recessive 1.
+        tx_a=1; tx_b=1; // 둘 다 해제하면 열성 1이다.
         #10 $display("A=%b B=%b BUS=%b lostA=%b lostB=%b",tx_a,tx_b,rx_bus,lost_a,lost_b);
-        tx_a=1; tx_b=0; // A loses because A sent recessive, bus is dominant.
+        tx_a=1; tx_b=0; // A는 1을 보냈지만 0을 읽어 중재에서 진다.
         #10 $display("A=%b B=%b BUS=%b lostA=%b lostB=%b",tx_a,tx_b,rx_bus,lost_a,lost_b);
-        arbit_a=0;     // This toy flag says A is no longer arbitrating.
+        arbit_a=0;     // A가 중재를 끝낸 상황을 표시한다.
         #10 $display("A=%b B=%b BUS=%b lostA=%b lostB=%b",tx_a,tx_b,rx_bus,lost_a,lost_b);
         tx_a=0; tx_b=1;
         #10 $display("A=%b B=%b BUS=%b lostA=%b lostB=%b",tx_a,tx_b,rx_bus,lost_a,lost_b);

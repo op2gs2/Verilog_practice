@@ -1,18 +1,5 @@
-// ============================================================================
-// MODULE BASICS 1: HALF ADDER
-//
-// A module is the primary unit of design reuse and hierarchy in Verilog.
-// Ports describe this module's interface, not necessarily chip package pins.
-// Inputs a and b produce a 1-bit sum and a 1-bit carry.
-//
-//   a b | sum carry
-//   0 0 |  0    0
-//   0 1 |  1    0
-//   1 0 |  1    0
-//   1 1 |  0    1
-//
-// A half adder is combinational: it has no clock or stored state.
-// ============================================================================
+// 반가산기
+// 한 자리 이진수 두 개를 더한다. 두 입력이 모두 1이면 결과는 이진수 10이므로 합 비트는 0, 올림은 1이다.
 
 `timescale 1ns/1ps
 
@@ -22,8 +9,8 @@ module half_adder (
     output wire sum,
     output wire carry
 );
-    // XOR produces the sum bit without carry-in.
+    // 입력 올림이 없는 합 비트는 XOR로 구한다.
     assign sum   = a ^ b;
-    // AND produces carry only when both input bits are 1.
+    // 두 입력이 모두 1일 때만 AND가 올림을 만든다.
     assign carry = a & b;
 endmodule

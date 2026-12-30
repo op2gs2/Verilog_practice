@@ -1,31 +1,21 @@
-// ============================================================================
-// EXAMPLE 04 - Scalar signals, vectors, and bit selection
-// File: design.v (RTL description)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. A scalar represents one bit; a vector represents several ordered bits.
-//   2. For [7:0], the leftmost bit is bit 7 and the rightmost bit is bit 0.
-//   3. data[3] selects one bit; data[7:4] selects a four-bit slice.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 04. 스칼라와 벡터 — 설계
+// 범위 없는 wire는 1비트 스칼라다. [7:0]은 8비트 벡터다. 단일 인덱스는 한 비트, 범위는 연속된 여러 비트를 선택한다.
+
 module vector_example (
-    // Eight individual bits form one vector.
+    // 8개 비트가 하나의 벡터를 이룬다.
     input  wire [7:0] data,
-    // An output without a range is a one-bit scalar.
+    // 범위가 없는 출력은 1비트다.
     output wire       bit7,
     output wire       bit3,
     output wire [3:0] upper,
     output wire [3:0] lower
 );
-    // Bit-select: extract exactly one position.
+    // 최상위 비트를 꺼낸다.
     assign bit7 = data[7];
-    // A bit index refers to a position, not a decimal place.
+    // 오른쪽 끝을 0번으로 세면 네 번째가 3번이다.
     assign bit3 = data[3];
-    // Part-select: extract bits 7, 6, 5, and 4 together.
+    // 7번부터 4번까지 선택한다.
     assign upper = data[7:4];
-    // Part-select: extract bits 3, 2, 1, and 0 together.
+    // 3번부터 0번까지 선택한다.
     assign lower = data[3:0];
 endmodule

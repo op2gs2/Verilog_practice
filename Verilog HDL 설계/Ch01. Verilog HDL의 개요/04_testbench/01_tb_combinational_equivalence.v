@@ -1,23 +1,12 @@
-// ============================================================================
-// TESTBENCH 1: COMPARE THREE COMBINATIONAL DESCRIPTIONS
-//
-// DUT stands for Device Under Test.
-// All three MUX implementations should agree for all eight binary inputs.
-// The testbench drives a, b, c and checks each DUT output.
-//
-// initial : executes an event-driven stimulus process, starting at time zero.
-// #1      : one simulated time-unit delay, not a hardware register delay.
-// !==     : case inequality; compares x and z states explicitly.
-// $finish : ends the illustrative simulation.
-// A testbench is educational verification code and is not synthesized.
-// ============================================================================
+// 세 가지 MUX의 동작 비교
+// 세 입력의 이진 조합 8개를 모두 검사한다. x와 z를 포함하는 경우까지 동등하다는 결론은 내릴 수 없다.
 
 `timescale 1ns/1ps
 
 module tb_combinational_equivalence;
-    // Stimulus values are assigned by the testbench process.
+    // 테스트벤치가 입력값을 만든다.
     reg a, b, c;
-    // A DUT output drives this net.
+    // 검증 대상(DUT)의 출력이 넷을 구동한다.
     wire y_gate;
     wire y_dataflow;
     wire y_behavioral;
@@ -29,19 +18,19 @@ module tb_combinational_equivalence;
     dataflow_model         u_data (.a(a), .b(b), .c(c), .y(y_dataflow));
     behavioral_comb_model  u_beh  (.a(a), .b(b), .c(c), .y(y_behavioral));
 
-    // Apply every binary input combination and compare outputs.
+    // 각 입력 조합에서 세 구현의 출력을 비교한다.
     initial begin
         errors = 0;
         a = 0; b = 0; c = 0;
         $display("a b c | gate flow behavior expected");
 
         for (i = 0; i < 8; i = i + 1) begin
-            // Concatenation distributes bits of i into a, b, and c.
+            // 결합 연산으로 i의 하위 비트를 세 입력에 나누어 넣는다.
             {a, b, c} = i;
-            // Allow delta-cycle updates to settle before checking.
+            // 조합 논리의 갱신이 끝나도록 기다린다.
             #1;
 
-            // Independent reference description of 2:1 MUX behavior.
+            // 게이트 구현과 독립적인 기준값을 구한다.
             expected = a ? b : c;
             $display("%b %b %b |   %b     %b       %b       %b",
                      a,b,c,y_gate,y_dataflow,y_behavioral,expected);

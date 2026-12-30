@@ -1,18 +1,8 @@
-`timescale 1ns/1ps
+// 05. buf와 not의 다중 출력
+// buf (y0, y1, a)는 입력 a 하나를 두 출력에 전달한다. not은 반전한 값을 각 출력에 전달한다.
+// 인스턴스 배열은 비트별로 여러 게이트를 만든다. 다중 출력 문법과 구분한다. 합성 후 물리 버퍼 수는 달라질 수 있다.
 
-// ============================================================================
-// 05 - BUF / NOT: MULTIPLE OUTPUTS VS. MULTIPLE INSTANCES
-// ============================================================================
-// Unlike AND/OR, BUF and NOT take one input but may have several outputs.
-// The INPUT is the LAST port in buf (out0, out1, ..., input).
-//
-// Compare:
-//   buf one_buf (y0, y1, a);   // One gate primitive instance; two outputs.
-//   buf two_buf[1:0] (ys, as); // Two instances; bit-by-bit vector mapping.
-//
-// Be careful: multiple output PINS do not promise a single multi-output
-// standard cell after synthesis. A tool may optimize the representation.
-// ============================================================================
+`timescale 1ns/1ps
 
 module buf_not_multioutput (
     input  wire a,

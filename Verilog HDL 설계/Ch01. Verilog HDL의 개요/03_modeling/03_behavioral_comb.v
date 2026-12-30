@@ -1,13 +1,5 @@
-// ============================================================================
-// MODELING STYLE 3: BEHAVIORAL COMBINATIONAL LOGIC
-//
-// always @(*) automatically tracks signals read by the procedure.
-// A blocking assignment (=) is the conventional choice for such logic.
-// output reg is required here because y is assigned in an always block.
-// The reg declaration DOES NOT necessarily imply a flip-flop.
-// Assign y on every path through the block to avoid inferring a latch.
-// The intended function is exactly y = a ? b : c for binary inputs.
-// ============================================================================
+// 절차문을 이용한 조합 논리
+// 모든 실행 경로에서 출력에 값을 대입한다. 0과 1에서는 앞의 두 MUX와 같지만 선택 신호가 x나 z면 if는 else를 실행한다.
 
 `timescale 1ns/1ps
 
@@ -17,13 +9,13 @@ module behavioral_comb_model (
     input  wire c,
     output reg  y
 );
-    // Automatic sensitivity list for combinational behavior.
+    // 블록이 읽는 신호를 자동으로 감지한다.
     always @(*) begin
-        // Choose b when select is exactly binary 1.
+        // 선택 신호가 1이면 b를 선택한다.
         if (a == 1'b1)
-            // Blocking assignment updates the procedural variable.
+            // 블로킹 대입으로 변수를 즉시 갱신한다.
             y = b;
-        // The explicit else prevents an unintended latch.
+        // else에서도 값을 대입하므로 래치가 필요 없다.
         else
             y = c;
     end

@@ -1,13 +1,5 @@
-// ============================================================================
-// TESTBENCH 3: CLOCK, RESET, ENABLE, AND COUNTER ROLLOVER
-//
-// The clock period is 10 ns when `timescale is 1ns/1ps.
-// A three-bit counter cycles through 0,1,2,3,4,5,6,7,0.
-// Stimulus is applied at falling edges to avoid DUT/TB races.
-// Checks occur after a rising edge and a short simulation delay,
-// allowing nonblocking register updates to become visible.
-// Reset is asynchronous: it does not require another rising clock edge.
-// ============================================================================
+// 카운터의 순환과 유지 검증
+// 3비트 카운터가 0부터 7까지 센 후 0으로 돌아오는지 확인한다. 정지 구간과 클록 사이의 리셋도 검사한다.
 
 `timescale 1ns/1ps
 
@@ -23,12 +15,12 @@ module tb_counter;
         .clk(clk), .rst_n(rst_n), .enable(enable), .count(count)
     );
 
-    // Toggle every 5 ns, creating a 10 ns clock period.
+    // 5 ns마다 반전해 주기 10 ns의 클록을 만든다.
     always #5 clk = ~clk;
 
     initial begin
         clk = 0;
-        // An asynchronous reset can assert between clock edges.
+        // 비동기 리셋은 클록 에지 사이에도 동작한다.
         rst_n = 0;
         enable = 0;
         errors = 0;
@@ -38,15 +30,15 @@ module tb_counter;
             $display("ERROR: reset count=%0d", count);
         end
 
-        // Change control inputs away from the active sampling edge.
+        // 입력 변경과 샘플링이 겹치지 않게 하강 에지를 이용한다.
         @(negedge clk);
         rst_n = 1;
         enable = 1;
 
         for (i = 1; i <= 8; i = i + 1) begin
-            // Observe one counter update for this clock cycle.
+            // 이번 주기의 카운터 갱신을 기다린다.
             @(posedge clk);
-            // Wait until nonblocking assignments have taken effect.
+            // 논블로킹 대입이 반영된 후 값을 비교한다.
             #1;
             if (count !== (i % 8)) begin
                 errors = errors + 1;

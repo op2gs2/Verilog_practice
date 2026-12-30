@@ -1,17 +1,7 @@
-// ============================================================================
-// EXAMPLE 19 - Truncation and explicit overflow detection
-// File: testbench.v (illustrative stimulus and observations)
-// Language: Verilog HDL (IEEE 1364-2001/2005); no SystemVerilog syntax.
-//
-// Key concepts:
-//   1. Copying 16 bits into eight bits discards the upper eight bits.
-//   2. Selecting [7:0] documents intentional use of the low byte.
-//   3. Reduction OR over [15:8] detects whether any discarded bit was 1.
-//   4. Explicit slicing does not prove the discarded bits were safe to ignore.
-//
-// These snippets are reading-oriented examples, not production-ready IP.
-// A matching design.v/testbench.v pair is included to illustrate behavior.
-// ============================================================================
+// 19. 명시적 절단과 정보 손실 검사 — 테스트벤치
+// 16비트 길이에서 [7:0]만 취한다. 상위 [15:8]을 축약 OR하면 버리는 비트 중 1이 있는지 알 수 있다.
+// 예상 결과 — 길이 100은 하위 바이트 100과 플래그 0을 낸다. 1024는 하위 바이트 0과 플래그 1을 낸다.
+
 `timescale 1ns/1ps
 module testbench;
     reg [15:0] packet_length;
@@ -21,13 +11,13 @@ module testbench;
         .packet_length(packet_length),.length_low(length_low),.overflow(overflow)
     );
     initial begin
-        // 100 fits in 8 bits; overflow must be 0.
+        // 100은 8비트에 들어간다.
         packet_length=16'd100; #1;
         $display("length=%0d -> low=%0d, overflow=%b",packet_length,length_low,overflow);
-        // 1024 equals 0x0400; its low byte becomes zero.
+        // 1024는 0x0400이므로 하위 바이트는 0이다.
         packet_length=16'd1024; #1;
         $display("length=%0d -> low=%0d, overflow=%b",packet_length,length_low,overflow);
-        // A design must use this flag before trusting the truncated value.
+        // 잘린 값을 사용하기 전에 플래그를 확인해야 한다.
         if (overflow) $display("Detected: cannot fit in 8 bits!");
         $finish;
     end
